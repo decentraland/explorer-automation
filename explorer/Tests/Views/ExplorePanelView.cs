@@ -23,6 +23,8 @@ public class ExplorePanelView() : BaseView(new(By.NAME, "ExplorePanelUI(Clone)")
     public readonly Clickable BackpackTabButton    = new(By.PATH, "//TabSelector/BackpackTab");
     public readonly Clickable GalleryTabButton     = new(By.PATH, "//TabSelector/GalleryTab");
     public readonly Clickable SettingsTabButton    = new(By.PATH, "//TabSelector/SettingsTab");
+    // Only active while the client resolves FeatureId.InGameShop on.
+    public readonly Clickable ShopTabButton        = new(By.PATH, "//TabSelector/ShopTab");
 
     #endregion
 
@@ -35,6 +37,7 @@ public class ExplorePanelView() : BaseView(new(By.NAME, "ExplorePanelUI(Clone)")
     public ExplorePanelBackpackView    Backpack    { get; } = new();
     public ExplorePanelGalleryView     Gallery     { get; } = new();
     public ExplorePanelSettingsView    Settings    { get; } = new();
+    public ExplorePanelShopView        Shop        { get; } = new();
 
     #endregion
 
