@@ -70,6 +70,19 @@ public class NavbarTests : BaseTest
     [Test]
     public void TestOpenShopMenu()
     {
+        // InGameShop routes the rail icon to the explore panel's Shop tab instead of the popup.
+        if (FeatureFlags.Feature("InGameShop") == FeatureFlags.Expected.Present)
+        {
+            Views.MainMenu.ClickRailButton(Views.MainMenu.ShopButton,
+                () => Views.ExplorePanel.Shop.IsPresent(verificationShot: false));
+            Views.ExplorePanel.Shop.WaitFor();
+            Views.ExplorePanel.ShopTabButton.WaitFor();
+            Reporter.Log("Shop tab opened in the explore panel from the sidebar");
+
+            Views.ExplorePanel.Close();
+            return;
+        }
+
         Views.MainMenu.OpenSubMenu(Views.MainMenu.ShopButton, Views.MainMenu.Shop);
         Reporter.Log("Shop menu opened from the sidebar");
 
