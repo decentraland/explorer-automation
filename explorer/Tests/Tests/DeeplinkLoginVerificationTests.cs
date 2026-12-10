@@ -93,12 +93,11 @@ public class DeeplinkLoginVerificationTests : BaseTest
     [Test]
     public void TestBackpackAccessibleAfterDeeplinkLogin()
     {
-        Views.MainMenu.OpenSubMenu(Views.MainMenu.ProfileButton, Views.ProfileMenu);
-        Views.ProfileMenu.BackpackButton.Click(settleMs: 0);
+        Views.MainMenu.BackpackButton.Click(settleMs: 0);
         Views.ExplorePanel.WaitFor();
 
         Assert.That(Views.ExplorePanel.Backpack.IsPresent(), Is.True,
-            "Backpack section should load after picking it from the sidebar profile menu.");
+            "Backpack section should load after clicking the sidebar Backpack button.");
 
         Views.ExplorePanel.Close();
     }

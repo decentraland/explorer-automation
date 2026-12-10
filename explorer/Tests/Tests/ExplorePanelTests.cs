@@ -38,8 +38,7 @@ public class ExplorePanelTests : BaseTest
     [Test]
     public void TestOpenBackpackFromSidebar()
     {
-        Views.MainMenu.OpenSubMenu(Views.MainMenu.ProfileButton, Views.ProfileMenu);
-        Views.ProfileMenu.BackpackButton.Click(settleMs: 0);
+        Views.MainMenu.BackpackButton.Click(settleMs: 0);
 
         Views.ExplorePanel.Backpack.WaitFor();
 

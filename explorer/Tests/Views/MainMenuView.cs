@@ -16,6 +16,8 @@ public class MainMenuView() : BaseView(new(By.NAME, "SidebarView"))
     public readonly Clickable DiscoverButton      = new(By.PATH, "//SidebarView/UpperLayout/DiscoverButton");
     public readonly Clickable NotificationsButton = new(By.PATH, "//SidebarView/UpperLayout/NotificationsButton");
     public readonly Clickable MapButton           = new(By.PATH, "//SidebarView/UpperLayout/MapButton");
+    // Own sidebar button since release 2026-12-10 (was an option in the profile menu).
+    public readonly Clickable BackpackButton      = new(By.PATH, "//SidebarView/UpperLayout/BackpackButton");
     public readonly Clickable SidebarSettingsButton = new(By.PATH, "//SidebarView/UpperLayout/SidebarConfigButton");
 
     // The press is wired to the OpenProfileButton child, not the widget root.
